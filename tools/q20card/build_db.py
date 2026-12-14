@@ -30,7 +30,7 @@ import q20_search as S      # noqa: E402
 import q20_store as ST      # noqa: E402
 
 SEED_DIR = os.path.join(REPO, 'games', 'q20', 'seed')
-OUT = os.path.join(REPO, 'build', 'q20', 'q20_base.db')
+OUT = os.path.join(REPO, 'build', 'cache', 'q20_base.db')
 STRENGTH = {'': 0.95, '?': 0.75, '~': 0.5, '-?': 0.25, '-': 0.05}
 IMPLY_MIN = 0.70
 DESC_MAX = 110

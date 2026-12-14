@@ -15,7 +15,8 @@ what="${1:-target}"
 
 ensure_base_db() {
     local dst="$1"
-    local cached="$D/build/q20/q20_base.db"
+    local cached="$D/build/cache/q20_base.db"     # outside build/q20: that folder is the package payload
+    mkdir -p "$D/build/cache"
     local rebuild=0
     if [ ! -f "$cached" ]; then
         rebuild=1

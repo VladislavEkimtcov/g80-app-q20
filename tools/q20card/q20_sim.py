@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(REPO, 'games', 'q20'))
 import q20_engine as E      # noqa: E402
 import q20_store as ST      # noqa: E402
 
-DB = os.path.join(REPO, 'build', 'q20', 'q20_base.db')
+DB = os.path.join(REPO, 'build', 'cache', 'q20_base.db')
 
 
 class Player(object):

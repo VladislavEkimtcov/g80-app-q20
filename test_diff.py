@@ -115,7 +115,7 @@ def compare_game(model, book, cli, target, game_seed, player_rng, noise):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cli", default=os.path.join(REPO, "build", "host", "q20", "q20cli"))
-    ap.add_argument("--db", default=os.path.join(REPO, "build", "q20", "q20_base.db"))
+    ap.add_argument("--db", default=os.path.join(REPO, "build", "cache", "q20_base.db"))
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()
 
