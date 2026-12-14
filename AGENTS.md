@@ -1,0 +1,24 @@
+# g80-app-q20: what lives here
+
+Belongs here: the 20 Questions game for the G80 "Apps" launcher, its spec, the Python original + seed DSL (`games/q20/`), the DB compiler and simulator (`tools/q20card/`), and its host tests.
+
+Does NOT belong here → goes to:
+
+| What | Repo |
+|---|---|
+| car research, excursions, probe logs, OEM files | `g80-lab` (private) |
+| SDK, launcher, shell, card format, emulator | `g80-platform` |
+| the desktop app | `g80-installer` |
+| one app | `g80-app-<id>` |
+
+Never commit: OEM firmware bytes (`.qm`, ELF from the car, images from the rootfs, keys), phone captures, pairing identities, anything from a car excursion. CI rejects the known ones; the rule covers the rest.
+
+Contracts: specs live in `g80-platform/specs`; change them there first, with a version bump and vectors.
+
+Tests before commit: `./build.sh target && ./build.sh host && ./test.sh && python3 tools/q20card/q20_sim.py`.
+
+Versions: `app.json` `"version"` is bumped on every code change (rules: `g80-platform/AGENTS.md`). After changing the seed DSL, run `python3 tools/q20card/build_db.py`, then `python3 tools/q20card/q20_sim.py`, before shipping.
+
+Commit to main only when the owner asks. Never push unless told.
+
+Cards that need a human at the car follow `g80-platform/docs/guided_cards.md` (the "cards command the owner" rules).
