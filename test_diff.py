@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Differential test of C q20cli against Python games/q20 (spec 40 §1.2).
 
-    python3 apps/q20/test_diff.py [--cli PATH] [--db PATH] [--quick]
+    python3 test_diff.py [--cli PATH] [--db PATH] [--quick]
 """
 import argparse
 import os
@@ -11,7 +11,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+REPO = HERE
 sys.path.insert(0, os.path.join(REPO, "games", "q20"))
 sys.path.insert(0, os.path.join(REPO, "tools", "q20card"))
 
@@ -114,7 +114,7 @@ def compare_game(model, book, cli, target, game_seed, player_rng, noise):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cli", default=os.path.join(REPO, "apps", "build", "host", "q20", "q20cli"))
+    ap.add_argument("--cli", default=os.path.join(REPO, "build", "host", "q20", "q20cli"))
     ap.add_argument("--db", default=os.path.join(REPO, "build", "q20", "q20_base.db"))
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()

@@ -1,6 +1,6 @@
 /* q20core.h — 20 Questions v2 engine in C, a move-for-move port of games/q20/q20_engine.py
  * (Model, Game) and the parts of q20_store.py the game needs (load, book, record, teach).
- * Spec: apps/specs/40_q20.md; maths: games/q20/DESIGN.md (section numbers below refer to it).
+ * Spec: specs/40_q20.md; maths: games/q20/DESIGN.md (section numbers below refer to it).
  *
  * Exactness rules (spec 40 §3): every floating point expression keeps the operation order of the
  * Python code; Python's sum() is ported as q20_acc (plain left to right on CPython <= 3.11,

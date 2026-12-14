@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """20 Questions launcher icon: white line art '?' in the Apps tile style (140x140 transparent PNG).
 
-    python3 apps/q20/make_icon.py <out.png>
+    python3 make_icon.py <out.png>
 
 Uses Pillow (4x supersampled) when present, else pycairo, else a pure-Python zlib+struct renderer.
 Deterministic output.

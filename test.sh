@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 # test.sh — host tests of the 20 Questions app (spec 40 §2). Exit 0 = all pass.
-#   apps/q20/test.sh           full differential test, timings, headless screen tests
-#   apps/q20/test.sh --quick   quick differential test + headless screen tests
+#   ./test.sh                full differential test, timings, headless screen tests
+#   ./test.sh --quick        quick differential test + headless screen tests
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APPS="$(dirname "$D")"
-REPO="$(dirname "$APPS")"
-B="$APPS/build/host/q20"
+B="$D/build/host/q20"
 G80_FW_DIR="${G80_FW_DIR:-$HOME/Downloads/NaU/2017_G80_9_2_in_touch_USA_unpacked}"
 export G80_FONT_DIR="${G80_FONT_DIR:-$G80_FW_DIR/rootfs/usr/share/fonts}"
 QUICK=""; [ "${1:-}" = "--quick" ] && QUICK="--quick"
