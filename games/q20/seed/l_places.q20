@@ -1,0 +1,414 @@
+# Places. Countries and cities are "located in" their region (geography questions).
+
+== L Countries : country famousone? populous? -building -hasroof
+**United States | USA | America : us namerica english huge populous coast ; 50 states, 335 million people; this car was sold here.
+**Canada : canada namerica english snow cold huge coast ; Second-largest country; more lakes than the rest of the world combined.
+**Mexico : mexico namerica latam hot desert? coast tropical? populous ; Tacos, Mayan pyramids, Day of the Dead.
+**Brazil : latam jungle tropical huge populous coast soccer ; Largest country in South America; home of the Amazon.
+Argentina : latam soccer mountains? coast ; Tango, steak and Messi.
+Chile : latam mountains coast long ; Longest, thinnest country.
+Peru : latam mountains ancient ; Machu Picchu and llamas.
+Colombia : latam tropical coast caffeine jungle ; Coffee and emeralds.
+Venezuela : latam tropical coast river? hot? ; Angel Falls, highest waterfall.
+Cuba : latam island tropical coast ; Caribbean island of salsa and old cars.
+Jamaica : latam island tropical english coast music ; Reggae and Usain Bolt.
+**United Kingdom | UK | Britain : uk europe english island coast royalty ; England, Scotland, Wales and Northern Ireland.
+**England : uk europe english coast royalty ; Shakespeare, the Beatles and tea.
+Scotland : uk europe english mountains cold coast ; Kilts, bagpipes, Loch Ness.
+Ireland : europe english island green coast ; The Emerald Isle.
+**France : france europe coast tourist food art ; Most-visited country on Earth.
+**Germany : germany europe populous car ; Autobahn, cars and Oktoberfest.
+**Italy : italy europe coast tourist food ancient art ; Pizza, pasta and the Roman Empire.
+**Spain : spain europe coast tourist hot ; Flamenco and paella.
+Portugal : europe coast soccer hot? tourist ; Explorers and custard tarts.
+Netherlands | Holland : europe flower coast ; Tulips, windmills, bicycles.
+Belgium : europe food ; Chocolate, waffles and fries.
+Switzerland : europe mountains snow money ; Alps, chocolate and watches.
+Austria : europe mountains snow music ; Mozart and The Sound of Music.
+Sweden : europe snow cold ; IKEA, ABBA.
+Norway : europe snow cold coast mountains ; Fjords and northern lights.
+Denmark : europe coast toy snow? cold? ; LEGO's home.
+Finland : europe snow cold forest ; Saunas and Santa's Lapland.
+Iceland : europe island snow cold ; Land of fire and ice: volcanoes and glaciers.
+Poland : europe snow? religious? ; Pierogi and Chopin.
+**Greece : greece europe coast island ancient tourist ; Birthplace of democracy and the Olympics.
+Turkey (country) | Turkiye : europe? asia middleeast? coast ; Bridges Europe and Asia.
+**Russia : russia europe asia snow cold huge populous ; Largest country, 11 time zones.
+Ukraine : europe military farm ; Breadbasket of Europe.
+**Egypt : egypt africa middleeast desert hot ancient tourist ; Pyramids and the Nile.
+South Africa : africa coast ; Rainbow nation.
+Nigeria : africa populous ; Most populous African country.
+Kenya : africa grassland ; Safaris and marathon runners.
+Morocco : africa desert ; Gateway to the Sahara.
+Ethiopia : africa ancient populous ; Coffee's birthplace.
+Madagascar : africa island tropical ; Lemurs live only here.
+Israel : middleeast asia religious ancient ; Holy Land of three religions.
+Saudi Arabia : middleeast asia desert hot rich religious ; Mecca and oil.
+United Arab Emirates | UAE : middleeast asia desert hot rich ; Dubai and Abu Dhabi.
+Iran : middleeast asia ancient ; Ancient Persia.
+**India : india asia populous hot ancient religious ; Most populous country (over 1.4 billion).
+Pakistan : asia populous ; Cricket-mad nation.
+**China : china asia huge populous ancient ; Great Wall; 1.4 billion people.
+**Japan : japan asia island coast populous ; Sushi, anime, bullet trains.
+**South Korea : korea asia car ; K-pop, kimchi and Hyundai (Genesis' parent).
+North Korea : korea asia ; Secretive communist state.
+Vietnam : asia tropical coast ; Pho and rice paddies.
+Thailand : asia tropical coast tourist ; Elephants and pad thai.
+Indonesia : asia island tropical populous huge? fire? ; 17,000 islands.
+Philippines : asia island tropical english? -populous? ; 7,000 islands.
+**Australia : oceania english huge continent? coast hot desert ; Island continent of kangaroos.
+New Zealand : oceania english island coast mountains ; Kiwis and Middle-earth filming.
+Mongolia : asia grassland cold ; Genghis Khan's land.
+Nepal : asia mountains snow ; Mount Everest.
+Singapore : asia island tropical rich iscity ; City-state.
+Vatican City : europe italy religious tiny? iscity ; Smallest country, home of the Pope.
+Monaco : europe coast rich car tiny? ; Casino and Grand Prix.
+Czech Republic | Czechia : europe castle ; Prague's castles.
+Croatia : europe coast tourist? -famousone ; Adriatic coast.
+Puerto Rico : us latam island tropical -country? ; US island territory.
+Greenland : island snow cold polar huge -country? ; Biggest island; mostly ice.
+
+== L Continents and oceans : -country huge natural famousone generic?
+**Africa (continent) | Africa : continent africa hot ; Cradle of humankind; 54 countries.
+**Asia (continent) | Asia : continent asia populous ; Largest continent.
+**Europe (continent) | Europe : continent europe ; 44 countries.
+**North America : continent namerica ; Canada to Panama.
+**South America : continent latam ; Andes and Amazon.
+**Antarctica : continent polar snow cold -populous ; Coldest place, -89 C.
+Oceania : continent oceania ; Australia and the Pacific islands.
+**Pacific Ocean : water natural -manmade -continent ; Largest ocean.
+**Atlantic Ocean : water natural -manmade -continent cold? europe namerica ; Between the Americas and Europe/Africa.
+Indian Ocean : water natural -continent hot tropical asia india africa ; Warmest ocean.
+Arctic Ocean : water natural polar snow cold -continent ; Frozen top of the world.
+Mediterranean Sea : water natural europe africa -continent ; Sea between Europe and Africa.
+Caribbean Sea : water natural tropical latam -continent ; Pirates and island beaches.
+
+== L US states : state us namerica -country english -populous? -building
+**California : coast hot? populous movie ; Hollywood, Silicon Valley, Golden Gate.
+**Texas : huge hot desert? cowboy ; Everything is bigger in Texas.
+**Florida : coast hot tropical water tourist ; Disney World, beaches and gators.
+**New York (state) : coast snow? ; Home of New York City.
+Hawaii : island tropical coast water tourist ; Volcanoes, surfing, aloha.
+Alaska : snow cold polar mountains huge ; Biggest state; bears and glaciers.
+Arizona : desert hot landmark? hot ; Grand Canyon State.
+Nevada : desert hot money light ; Las Vegas.
+Colorado : mountains snow sport? -coast ; Rocky Mountains.
+Washington (state) : coast forest water? ; Seattle, Space Needle.
+Oregon : coast forest ; Rainy forests.
+Utah : desert mountains ; Arches and red rock.
+New Mexico : desert hot space? mexico? ; Aliens of Roswell.
+Louisiana : coast hot water music food ; New Orleans, jazz and gumbo.
+Tennessee : music countrymusic ; Nashville and Elvis' Graceland.
+Georgia (state) : coast hot food ; Peaches and Atlanta.
+Michigan : water car snow ; Detroit, the Motor City.
+Illinois : iscity? ; Chicago.
+Ohio : aircraft? -coast ; Birthplace of aviators.
+Pennsylvania : politics? -coast ; Liberty Bell, Hershey.
+Massachusetts : coast school ; Boston and the Pilgrims.
+Virginia : coast politics? military? ; First English colony.
+North Carolina : coast aircraft? flies? ; First flight (Kitty Hawk).
+South Carolina : coast hot ; Palmetto State.
+New Jersey : coast city? -forest? ; Garden State.
+Maine : coast forest snow ; Lobsters and lighthouses.
+Vermont : snow mountains forest ; Maple syrup.
+New Hampshire : snow mountains tiny? forest? ; "Live free or die."
+Connecticut : coast rich? ; Constitution State.
+Rhode Island : coast tiny? island? ; Smallest state.
+Delaware : coast tiny? -island ; First State.
+Maryland : coast seafood ; Crabs.
+Wisconsin : cheese snow farm ; Cheese State.
+Minnesota : snow cold water ; 10,000 lakes.
+Iowa : farm ; Corn country.
+Kansas : farm grassland food? kids? ; Dorothy's home.
+Nebraska : farm grassland -famousone ; Cornhusker State.
+Oklahoma : grassland ; Sooner State.
+Missouri : -coast ; Gateway Arch.
+Kentucky : horse ; Kentucky Derby and fried chicken.
+Indiana : car ; Indy 500.
+Alabama : hot ; Heart of Dixie.
+Mississippi : water hot ; Magnolia State.
+Arkansas : forest ; Natural State.
+Montana : mountains snow grassland ; Big Sky Country.
+Wyoming : mountains -populous park ; Yellowstone; fewest people.
+Idaho : mountains food ; Potatoes.
+North Dakota : grassland cold ; Peace Garden State.
+South Dakota : mountains landmark ; Mount Rushmore.
+West Virginia : mountains -famousone? forest ; Mountain State.
+
+== L Cities : iscity city populous? tourist? -country
+**New York City | New York | NYC : us namerica english coast populous famousone huge? light? ; The Big Apple: 8 million people, Times Square, Statue of Liberty.
+**Los Angeles | LA : us namerica english coast hot movie ; Hollywood and beaches.
+**Chicago : us namerica english water snow? ; The Windy City.
+Houston : us namerica english hot space ; NASA Mission Control.
+**Miami : us namerica english coast hot tropical ; Beaches and Latin flavor.
+**San Francisco : us namerica english coast ; Golden Gate Bridge and cable cars.
+**Las Vegas : us namerica english desert hot money light ; Casinos and neon.
+**Washington, D.C. | Washington DC : us namerica english capital politics ; US capital.
+Boston : us namerica english coast school sport? ; Tea Party city.
+Seattle : us namerica english coast caffeine? water? ; Space Needle and coffee.
+New Orleans : us namerica english music food water ; Jazz and Mardi Gras.
+Nashville : us namerica english music countrymusic ; Music City.
+Detroit : us namerica english car snow ; Motor City.
+Atlanta : us namerica english drink? hot? ; Coca-Cola's hometown.
+Dallas : us namerica english hot ; Cowboys.
+Philadelphia : us namerica english politics? sandwich? ; Liberty Bell; cheesesteaks.
+Orlando : us namerica english hot tourist disney ; Theme-park capital.
+Hollywood : us namerica english movie -capital ; Home of the movies.
+Honolulu : us namerica english island tropical coast ; Hawaii's capital.
+Toronto : canada namerica english water ; CN Tower.
+Vancouver : canada namerica english coast mountains ; Between mountains and sea.
+Montreal : canada namerica france? ; French-speaking Canadian city.
+Mexico City : mexico namerica latam capital populous ; Built on an Aztec lake city.
+Cancun : mexico namerica latam coast tropical tourist ; Caribbean resort.
+Rio de Janeiro : latam coast tropical celebration ; Carnival and Christ the Redeemer.
+Sao Paulo : latam populous ; Biggest city in the Americas.
+Buenos Aires : latam capital coast ; Tango capital.
+**London : uk europe english capital populous royalty ; Big Ben, Buckingham Palace, the Tube.
+**Paris : france europe capital romance art food ; City of Light; Eiffel Tower.
+**Rome : italy europe capital ancient religious ; The Eternal City; the Colosseum.
+Venice : italy europe water boat ; City of canals.
+Florence : italy europe art ; Renaissance city.
+Milan : italy europe ; Fashion capital.
+Berlin : germany europe capital ; The Berlin Wall fell in 1989.
+Munich : germany europe car ; Oktoberfest; BMW.
+Madrid : spain europe capital ; Spain's capital.
+Barcelona : spain europe coast soccer ; Gaudi and FC Barcelona.
+Amsterdam : europe capital water boat flower? ; Canals and bikes.
+Athens : greece europe capital ancient ; Birthplace of democracy.
+Moscow : russia europe capital snow ; Red Square.
+Istanbul : europe asia middleeast? ancient ; City on two continents.
+Dublin : europe english capital ; Ireland's capital.
+Edinburgh : uk europe english castle ; Scotland's capital.
+Vienna : europe capital music ; City of waltzes.
+Prague : europe capital castle ; City of a hundred spires.
+Stockholm : europe capital water snow cold island? ; Built on 14 islands.
+Lisbon : europe capital coast ; City of seven hills.
+Cairo : egypt africa middleeast capital populous desert ; Near the pyramids.
+Cape Town : africa coast mountains ; Table Mountain.
+Nairobi : africa capital ; Safari gateway.
+Marrakesh : africa desert ; Red city of markets.
+**Dubai : middleeast asia desert hot rich coast ; Burj Khalifa and man-made islands.
+**Jerusalem : middleeast asia religious ancient ; Holy city of three faiths.
+Mecca : middleeast asia religious desert ; Holiest city of Islam.
+**Tokyo : japan asia capital populous ; World's largest metro area (37 million).
+Kyoto : japan asia ancient religious ; Temples and geishas.
+**Beijing : china asia capital populous ancient ; Forbidden City.
+Shanghai : china asia populous coast huge? -island ; Skyscraper skyline.
+Hong Kong : china asia coast populous? island money? english? ; Harbor of skyscrapers.
+**Seoul : korea asia capital populous ; Home of Hyundai and Genesis.
+Bangkok : asia capital tropical ; Temples and street food.
+Mumbai : india asia populous coast movie ; Bollywood's home.
+New Delhi | Delhi : india asia capital populous ; India's capital.
+**Sydney : oceania english coast famousone landmark? hot? ; Opera House and Harbour Bridge.
+Melbourne : oceania english ; Sports capital.
+Auckland : oceania english coast -famousone boat? ; City of Sails.
+Pompeii : italy europe ancient -populous ; Roman town buried by Vesuvius in 79 AD.
+
+== L Landmarks and buildings : landmark famousone tourist building manmade? publicplace
+**Eiffel Tower : france europe metal huge tall light romance ; Paris' 330 m iron tower (1889), once meant to be temporary.
+**Statue of Liberty : us namerica huge green coast water ; Gift from France (1886), in New York Harbor.
+**Great Wall of China : china asia ancient huge long ; Over 21,000 km of walls.
+**Pyramids of Giza | Great Pyramid : egypt africa ancient desert huge ; Only surviving Wonder of the Ancient World.
+**Taj Mahal : india asia white romance huge ; Marble tomb built for a beloved wife.
+**Colosseum : italy europe ancient huge sport ; Rome's gladiator arena (80 AD).
+Leaning Tower of Pisa : italy europe tall ; Bell tower that tilts 4 degrees.
+**Big Ben : uk europe tall noisy measure ; London's clock-tower bell.
+Tower Bridge : uk europe water ; London's drawbridge.
+Buckingham Palace : uk europe royalty castle sleep ; The King's London home.
+**Stonehenge : uk europe ancient -building? ; Prehistoric stone circle.
+**Machu Picchu : latam mountains ancient ; Inca citadel in the Andes.
+Christ the Redeemer : latam religious huge tall ; Rio's 30 m Jesus statue.
+**Sydney Opera House : oceania music white coast ; Sail-shaped opera house.
+**Golden Gate Bridge : us namerica red water coast ; San Francisco's orange-red bridge (1937).
+**Mount Rushmore : us namerica huge mountains ; Four presidents carved in stone.
+**The White House : us namerica white politics sleep ; The President's home.
+**Empire State Building : us namerica huge tall famousone -modern ; New York skyscraper King Kong climbed.
+**Burj Khalifa : middleeast asia huge tall modern after2000 ; World's tallest building (828 m).
+**Times Square : us namerica light city -building ; New York's neon crossroads.
+Hollywood Sign : us namerica movie white -building ; Giant letters above Los Angeles.
+**Disneyland : us namerica disney kids castle park -huge ; Walt Disney's first park (1955).
+Walt Disney World : us namerica disney kids castle park huge huge hot ; Orlando's park of parks.
+Space Needle : us namerica tall modern -famousone? space? ; Seattle tower.
+Gateway Arch : us namerica metal tall ; St. Louis steel arch.
+Lincoln Memorial : us namerica politics ; Giant seated Lincoln.
+Washington Monument : us namerica tall white ; Obelisk in D.C.
+Alcatraz : us namerica island water criminal ; Former prison island.
+The Pentagon : us namerica military work ; Five-sided US defense HQ.
+The Kremlin : russia europe politics castle ; Moscow's fortress.
+St. Basil's Cathedral : russia europe religious colorful ; Onion domes on Red Square.
+St. Peter's Basilica : italy europe religious huge ; Vatican church.
+Sistine Chapel : italy europe religious art ; Michelangelo's ceiling.
+Notre-Dame de Paris | Notre-Dame : france europe religious ancient? ; Gothic cathedral.
+The Louvre : france europe art ; Museum of the Mona Lisa.
+Arc de Triomphe : france europe ; Napoleon's arch.
+Palace of Versailles | Versailles : france europe royalty castle ; Louis XIV's palace.
+Neuschwanstein Castle : germany europe castle royalty mountains ; Inspired Disney's castle.
+Parthenon | Acropolis : greece europe ancient religious ; Temple of Athena.
+Petra : middleeast asia ancient desert ; City carved into rock.
+Angkor Wat : asia ancient religious jungle ; Largest religious monument.
+Forbidden City : china asia ancient royalty ; Beijing's imperial palace.
+Chichen Itza : mexico latam ancient ; Mayan pyramid.
+Easter Island statues | Moai : latam island ancient -building ; Giant stone heads.
+CN Tower : canada namerica tall ; Toronto's tower.
+Brandenburg Gate : germany europe ; Berlin's gate.
+Sagrada Familia : spain europe religious ; Gaudi's unfinished church (since 1882).
+Tower of London : uk europe castle ancient? royalty criminal? ; Crown Jewels' home.
+Berlin Wall : germany europe politics ; Divided Berlin 1961-1989.
+Panama Canal : latam water boat ; Links two oceans.
+Hoover Dam : us namerica water huge electric ; Giant dam on the Colorado.
+Central Park : us namerica park garden -building ; New York's big park.
+Hagia Sophia : europe asia religious ancient ; Istanbul's great domed church-mosque.
+The Kaaba : middleeast asia religious ; Islam's holiest site in Mecca.
+Western Wall : middleeast asia religious ancient ; Jerusalem's holy wall.
+Area 51 : us namerica desert military space? ; Secret base of UFO legends.
+Route 66 : us namerica car -building long ; "Mother Road" across America.
+Nurburgring : germany europe car racer sport ; Legendary race track; Genesis tests cars here.
+Indianapolis Motor Speedway : us namerica car sport ; Home of the Indy 500.
+
+== L Natural wonders : natural famousone tourist -manmade -building outdoors
+**Mount Everest | Everest : mountain mountains snow cold asia huge ; Highest mountain (8,849 m).
+Mount Kilimanjaro | Kilimanjaro : mountain mountains africa snow ; Africa's highest peak.
+Mount Fuji : mountain mountains japan asia snow ; Japan's sacred volcano.
+Matterhorn : mountain mountains europe snow landmark ; Pyramid-shaped Alp.
+The Alps : mountain mountains europe snow huge sport? ; Europe's ski mountains.
+Rocky Mountains | The Rockies : mountain mountains us canada namerica snow ; Spine of North America.
+Himalayas : mountain mountains asia snow ; Roof of the world.
+Andes : mountain mountains latam ; Longest mountain range.
+**Grand Canyon : us namerica desert huge river? ; Mile-deep canyon of the Colorado River.
+**Niagara Falls : river water us canada namerica noisy ; Thundering falls on the border.
+Victoria Falls : river water africa noisy ; "The smoke that thunders."
+**Amazon Rainforest : jungle latam tropical huge forest ; Lungs of the planet.
+Amazon River : river water latam jungle ; Most water of any river.
+**Nile : river water africa egypt ancient ; Longest river.
+Mississippi River : river water us namerica ; Huck Finn's river.
+**Sahara Desert | Sahara : desert africa hot huge ; Biggest hot desert.
+Dead Sea : water middleeast salty? ; So salty you float.
+Great Barrier Reef : water oceania tropical colorful ; Biggest coral reef, visible from space.
+**Yellowstone : us namerica park mountains water hot ; First national park; Old Faithful geyser.
+Yosemite : us namerica park mountains forest ; Granite cliffs and waterfalls.
+Death Valley : us namerica desert hot ; Hottest place on Earth (56.7 C).
+Galapagos Islands : latam island ; Darwin's islands of giant tortoises.
+Uluru | Ayers Rock : oceania desert ; Giant red rock.
+Mariana Trench : water ; Deepest point in the ocean (11 km).
+Loch Ness : uk europe water river ; Scottish lake of the monster.
+Great Lakes : water us canada namerica river ; Five giant freshwater lakes.
+Mount Vesuvius : mountain italy europe fire hot ; Volcano that buried Pompeii.
+**North Pole : polar snow cold christmas -populous ; Top of the world; Santa's workshop (legend).
+South Pole : polar snow cold -populous ; Bottom of the world.
+Bermuda Triangle : water latam? scary ; Sea area of vanishing-ship legends.
+Northern lights | Aurora borealis : light polar snow colorful -touchable? ; Glowing curtains in polar skies.
+
+== L Everyday places : generic -famousone -landmark publicplace? work? hasroof? city?
+**House | Home : building hasroof sleep indoors everyday -publicplace ; Where the heart is.
+**School : building school kids hasroof work ; Where you learn.
+**Hospital : building medical hasroof work sleep ; Where the sick are treated.
+Library : building read hasroof ; Free books.
+**Park : park outdoors garden -hasroof -building ; Green space.
+**Beach : coast water outdoors natural -building -hasroof hot ; Sand and waves.
+**Zoo : animal? outdoors kids ; Wild animals on show.
+Aquarium (place) : water kids hasroof ; Sea life on show.
+Museum : building art? hasroof ; Collections on display.
+**Farm : farm outdoors food work ; Crops and animals.
+**Forest | Woods : forest natural outdoors -building -hasroof ; Lots of trees.
+**Desert : desert hot natural outdoors -building ; Dry land.
+**Mountain : mountain mountains natural outdoors snow? -building ; Very high land.
+**Volcano : mountain natural fire hot dangerous -building ; Erupting mountain.
+**Island : island water natural coast -building ; Land surrounded by water.
+Jungle : jungle natural tropical -building ; Rainforest.
+**Cave : natural -building underground? ; Hollow in rock.
+Lake : river water natural -building ; Inland water.
+River : river water natural -building long ; Flowing water.
+Ocean | Sea : water natural huge -building ; Salt water covering most of Earth.
+Waterfall : river water natural noisy -building ; Falling water.
+**Castle : building royalty castle ancient? ; Fortress home of kings.
+Church : building religious christmas? music? ; Christian place of worship.
+Mosque : building religious middleeast? asia? ; Muslim place of worship.
+Temple : building religious ancient? ; Place of worship.
+**Airport : building aircraft work ; Planes take off here.
+Train station : building rails ; Trains stop here.
+Gas station | Petrol station : car shop ; Fuel stop.
+**Restaurant : building food shop work cooking? sit? ; You eat out here.
+Fast-food restaurant | Drive-through : food fastfood car shop ; Order from your car.
+**Supermarket | Grocery store : building food shop big everyday? -cooking ; Buy groceries.
+Shopping mall | Mall : building shop huge ; Many shops in one.
+Movie theater | Cinema : building movie? ; Watch films.
+**Stadium : building sport huge noisy -hasroof? ; Big sports arena.
+**Playground : kids outdoors -hasroof -building ; Swings and slides.
+Swimming pool | Pool : water sport ; Swim here.
+Gym : building sport ; Work out.
+Bank : building money shop ; Keeps money.
+Post office : building communicate ; Mail.
+Police station : building cop? safety ; Police HQ.
+Fire station : building fire safety ; Fire engines wait here.
+Prison | Jail : building criminal sleep ; Locked up.
+Office : building office work ; Desk work.
+Factory : building work machine? ; Makes things.
+Hotel : building sleep tourist ; Stay the night.
+Kitchen (room) : indoors food cooking? -publicplace ; Room for cooking.
+Bathroom (room) : indoors hygiene? water -publicplace ; Room with the toilet.
+Bedroom (room) : indoors sleep -publicplace ; Room for sleeping.
+Garage : car indoors? -publicplace ; Car house.
+Basement | Cellar : underground? -publicplace ; Below the house.
+Attic : -publicplace ; Under the roof.
+Garden (place) | Backyard : garden outdoors plant? -publicplace ; Plants around a house.
+Bridge : building water long ; Crosses a gap.
+Tunnel : underground? long car? ; Goes under or through.
+Lighthouse : building light coast water tall ; Warns ships.
+Skyscraper : building tall huge city ; Very tall building.
+Igloo : building snow cold polar ; Snow-block house.
+Treehouse : building wood kids tree ; House in a tree.
+Barn : building farm wood red ; Farm shed.
+Highway | Freeway : car long -hasroof -building ; Big fast road.
+Parking lot | Car park : car -hasroof ; Park cars.
+Car wash : car water shop ; Washes cars.
+Race track : car sport fast ; Racing circuit.
+Theme park | Amusement park : kids celebration fast? ; Rides and roller coasters.
+Circus : kids funny celebration animal? ; Big-top show.
+Bakery : food shop sweet? ; Bread and cakes.
+Toy store : toy kids shop ; Toys for sale.
+Campsite | Campground : outdoors forest -hasroof ; Tents and campfires.
+
+== L Space : space natural huge round? -populous -building -manmade -publicplace generic?
+**The Moon | Moon : white gray -hot? light? round ; Earth's only natural satellite; 12 people have walked on it.
+**The Sun | Sun : star hot fire light yellow huge ; Our star; 109 times Earth's width.
+**Earth : planet water populous blue green ; Our home, the only planet known to have life.
+**Mars : planet red cold ; The Red Planet; rovers roam it.
+Mercury (planet) : planet hot gray ; Closest to the Sun.
+**Venus (planet) | Venus : planet hot ; Hottest planet.
+**Jupiter : planet huge ; Biggest planet; Great Red Spot storm.
+**Saturn : planet huge golden ; Planet with the brightest rings.
+Uranus : planet cold blue green? ; Spins on its side.
+Neptune : planet cold blue dark? -green ; Windiest planet.
+**Pluto (dwarf planet) | Pluto : cold tiny? ; Dwarf planet since 2006.
+Milky Way : star huge light huge famousone ; Our galaxy of 100-400 billion stars.
+Black hole : star dangerous black -touchable ; Gravity so strong light can't escape.
+Comet : star? light -huge fast? tail ; Icy visitor with a glowing tail.
+Asteroid : gray ; Space rock.
+Star : star light hot ; Ball of burning gas.
+
+== L Fictional and legendary places : -real fantasy? famousone
+**Hogwarts : harrypotter castle school magic uk building ; School of Witchcraft and Wizardry.
+Narnia : fantasy snow magic ; Land through the wardrobe.
+Neverland : island magic fantasy ; Where children never grow up.
+Middle-earth | Mordor : tolkien fantasy ; Tolkien's world; Mordor is its dark land.
+Gotham City : dc iscity city dark scary? criminal? ; Batman's city.
+Metropolis : dc iscity city light? -dark ; Superman's city.
+**Atlantis : water ancient myth? greekmyth ; Legendary sunken city.
+The Land of Oz | Oz : magic fantasy green? us? kids ; Over the rainbow.
+Wonderland : fantasy magic uk crazy? ; Down the rabbit hole.
+Springfield (Simpsons) : simpsons iscity us ; The Simpsons' town.
+Bikini Bottom : water nickelodeon ; SpongeBob's undersea town.
+Hyrule : nintendo fantasy ; Zelda's kingdom.
+Mushroom Kingdom : nintendo mario fantasy ; Mario's world.
+Asgard : norse marvel myth ; Realm of the Norse gods.
+Mount Olympus : greekmyth myth mountain ; Home of the Greek gods.
+Camelot : uk castle royalty myth ; King Arthur's court.
+El Dorado : latam golden myth rich ; Legendary city of gold.
+Agrabah : middleeast desert disney iscity ; Aladdin's city.
+Krypton : planet dc space ; Superman's lost home world.
+Tatooine : planet starwars desert space ; Luke's twin-sun desert planet.
+Jurassic Park : island dinosaur? park ; Dinosaur theme park.
+Hundred Acre Wood : forest disney kids ; Winnie the Pooh's home.
+Willy Wonka's factory | Chocolate factory : candy? building ; Wonka's sweet factory.
+Death Star : starwars space huge round? weapon ; Moon-sized battle station.
+Pride Rock : disney africa ; The Lion King's home.

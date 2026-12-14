@@ -1,0 +1,656 @@
+# 20 Questions v2 vocabulary. Format: games/q20/DESIGN.md section 5.1.
+#   ?key scope defaults text          scope: kind letters P C A F T L O, or * for all
+#   =macro tags...                    >source implied-tags...
+# Kinds: P real person, C character, A animal, F food or plant, T thing, L place, O something else.
+# Closed world: a fact that isn't tagged is assumed false (low default), so tag every true one.
+# Defaults ending in K=v override the in-scope value for kind K; out= is for kinds outside the scope.
+
+# ---------------------------------------------------------------- what it is
+?real * .95,C=.04 Is it real (not made up)?
+?person * .02 Is it a real person?
+?fictional * .02 Is it a fictional character?
+?human * .03 Is it human?
+?animal * .03 Is it an animal?
+?living * .04 Is it alive (or was it once alive)?
+?plant * .02 Is it a plant?
+?edible * .03 Can you eat or drink it?
+?drink * .01 Is it a drink?
+?manmade * .05,T=.9,O=.25 Is it made by people?
+?natural * .08,P=.15,A=.9 Is it found in nature?
+?place * .02 Is it a place?
+?machine * .02 Is it a machine?
+?electric * .04 Does it use electricity?
+?vehicle * .01 Is it a vehicle?
+?tool * .03 Is it a tool?
+?toy * .02 Is it a toy?
+?game * .02 Is it a game?
+?weapon * .02 Is it a weapon?
+?robot * .01 Is it a robot?
+?group * .02 Is it a group of people or things?
+?generic * .02,L=.15,O=.3 Is it a general kind of thing, rather than one particular one?
+
+# ---------------------------------------------------------------- what it relates to
+?sport * .03 Is it related to sports?
+?music * .03 Is it related to music?
+?art * .03 Is it related to art?
+?science * .03 Is it related to science?
+?math * .01 Is it related to math?
+?computer * .02 Is it related to computers?
+?internet * .02 Is it related to the internet?
+?money * .03 Is it related to money?
+?medical * .02 Is it related to medicine or health?
+?religious * .02 Is it related to religion?
+?military * .02 Is it related to the military or war?
+?car * .02 Is it related to cars?
+?school * .03 Is it related to school?
+?space * .02 Is it related to outer space?
+?water * .05 Is it found in or near water?
+?snow * .03 Is it related to snow, ice or winter?
+?christmas * .01 Is it related to Christmas?
+?halloween * .01 Is it related to Halloween?
+?fire * .02 Is it related to fire?
+?light * .02 Does it give off light?
+?royalty * .02 Is it related to kings and queens?
+?politics * .02 Is it related to politics or government?
+?food * .03,F=.9 Is it related to food or cooking?
+?farm * .03 Is it found on a farm?
+?garden * .03 Is it found in a garden or yard?
+?kitchen * .02 Is it found in a kitchen?
+?bathroom * .01 Is it found in a bathroom?
+?bedroom * .02 Is it found in a bedroom?
+?office * .02 Is it found in an office?
+?indoors ATF .3,A=.05,T=.5 Is it usually found indoors?
+?outdoors ATFL .4,A=.85,T=.2,L=.6 Is it usually outdoors?
+?city * .1,P=.03,C=.05 Is it found in cities?
+?kids * .05,C=.2 Is it mainly for children, or loved by kids?
+?everyday * .05,T=.25,F=.15 Do most people use or eat it every day?
+?expensive * .1,P=.02,C=.02 Is it expensive?
+?modern TCO .3,T=.4 Was it invented or created after 1950?
+?after2000 TCO .08 Was it invented or created after 2000?
+?ancient * .03 Is it ancient (over 1,000 years old)?
+?obsolete T .05 Is it mostly a thing of the past now?
+?famousone * .2,P=.8,C=.7,L=.3 Is it world famous?
+?celebration * .02 Is it part of a holiday or celebration?
+
+# ---------------------------------------------------------------- feel and character
+?dangerous * .06,P=.02,C=.08 Is it dangerous?
+?scary * .04 Is it scary?
+?cute * .06 Is it cute?
+?funny * .04 Is it funny?
+?evil PC .03 Is it a villain (or evil)?
+?hero PC .1,P=.03 Is it a hero?
+?smart PC .1 Is it extremely smart?
+?grumpy PC .03 Is it grumpy or bad-tempered?
+?crazy PC .02 Is it crazy or unhinged?
+?brave PC .1,P=.03 Is it known for being brave?
+?lazy PCA .02 Is it lazy?
+?rich PC .08 Is it very rich?
+?poor PC .03 Is it poor?
+?beautiful PCL .06 Is it famous for being beautiful?
+
+# ---------------------------------------------------------------- size, shape, material
+?big ACFTL .25,L=.95,F=.05 Is it bigger than a person?
+?huge ACFTL .03,L=.85 Is it bigger than a house?
+?handheld ACFT .3,F=.75 Can you hold it in one hand?
+?tiny ACFT .03 Is it smaller than a coin?
+?heavy ACFT .15 Is it heavy?
+?round ACFT .1 Is it round?
+?long ACFT .08 Is it long and thin?
+?flat T .1 Is it flat?
+?square T .1 Is it square or rectangular?
+?soft ACFT .12 Is it soft?
+?sharp ACT .04 Is it sharp, or does it have sharp parts?
+?shiny T .1 Is it shiny?
+?liquid * .01 Is it a liquid?
+?hot * .04 Is it hot?
+?cold * .03 Is it cold?
+?smelly AFTL .05 Does it have a strong smell?
+?noisy ATCO .08 Does it make a loud noise?
+?metal T .2 Is it made of metal?
+?wood T .1 Is it made of wood?
+?plastic T .2 Is it made of plastic?
+?glass T .04 Is it made of glass?
+?paper T .04 Is it made of paper?
+?cloth T .05 Is it made of fabric?
+?fragile T .08 Does it break easily?
+?disposable T .04 Do you throw it away after you use it?
+?pair T .03 Does it come in pairs?
+?parts T .3 Does it have moving parts?
+?selfmove * .03,A=.95 Can it move by itself?
+
+# ---------------------------------------------------------------- colours
+?red ACFT .03 Is it mostly red?
+?orange ACFT .02 Is it mostly orange?
+?yellow ACFT .03 Is it mostly yellow?
+?green ACFT .03 Is it mostly green?
+?blue ACFT .03 Is it mostly blue?
+?purple ACFT .01 Is it mostly purple?
+?pink ACFT .02 Is it mostly pink?
+?brown ACFT .05 Is it mostly brown?
+?black ACFT .05 Is it mostly black?
+?white ACFT .05 Is it mostly white?
+?gray ACFT .03 Is it mostly gray or silver?
+?golden ACFT .02 Is it gold or golden?
+?colorful ACFT .05 Is it many colors at once?
+?anycolor T .1 Does it come in lots of different colors?
+
+# ---------------------------------------------------------------- things (objects)
+?wear * .02 Do you wear it?
+?onhead T .01 Do you wear it on your head?
+?onfeet T .01 Do you wear it on your feet?
+?jewelry T .01 Is it jewelry?
+?container T .06 Can you put things inside it?
+?sit T .03 Can you sit on it or in it?
+?ride * .02 Can you ride it or ride in it?
+?wheels * .02 Does it have wheels?
+?engine * .02 Does it have an engine or motor?
+?screen * .02 Does it have a screen?
+?buttons T .08 Does it have buttons or keys?
+?plug T .08 Do you plug it into the wall?
+?battery T .06 Does it run on batteries?
+?writing T .02 Is it used for writing or drawing?
+?cuts T .02 Is it used for cutting?
+?cleaning T .02 Is it used for cleaning?
+?cooking T .02 Is it used for cooking?
+?eating T .02 Do you eat or drink with it?
+?communicate TO .02 Is it used to communicate?
+?measure T .02 Is it used to measure something?
+?read T .02 Do you read it?
+?furniture T .02 Is it furniture?
+?instrument T .01 Is it a musical instrument?
+?ball TO .01 Is it a ball, or played with a ball?
+?appliance T .02 Is it a household appliance?
+?boat * .01 Is it a boat or ship?
+?aircraft * .01 Is it an aircraft?
+?rails * .01 Does it run on rails?
+?tech * .03 Is it modern technology?
+?lock T .02 Does it have a lock, or lock things?
+?opens T .1 Does it open and close?
+?folds T .03 Does it fold up?
+?hang T .03 Does it hang on a wall or from the ceiling?
+?tools T .03 Would you find it in a toolbox or garage?
+?safety T .02 Is it used to keep people safe?
+?decor T .03 Is it mainly for decoration?
+?baby T .02 Is it used for babies?
+?pets T .01 Is it used for pets?
+?hygiene T .02 Do you use it to keep yourself clean?
+
+# ---------------------------------------------------------------- animals (and animal characters)
+?mammal AC .03 Is it a mammal?
+?bird AC .02 Is it a bird?
+?fish AC .02 Is it a fish?
+?reptile AC .02 Is it a reptile?
+?amphibian AC .01 Is it an amphibian (like a frog)?
+?bug AC .02 Is it an insect, spider or bug?
+?dinosaur AC .01 Is it a dinosaur?
+?extinct A .02 Is it extinct?
+?seacreature AC .02 Does it live in the sea?
+?legs4 AC .2 Does it walk on four legs?
+?legs2 AC .05,C=.6 Does it walk on two legs?
+?nolegs AC .05 Does it have no legs?
+?manylegs AC .02 Does it have more than four legs?
+?wings AC .03 Does it have wings?
+?flies * .03 Can it fly?
+?swims AC .1 Can it swim?
+?tail AC .3 Does it have a tail?
+?fur AC .2 Does it have fur?
+?feathers AC .02 Does it have feathers?
+?scales AC .04 Does it have scales?
+?shell AC .02 Does it have a shell?
+?horns AC .02 Does it have horns or antlers?
+?spots AC .04 Does it have spots?
+?stripes AC .04 Does it have stripes?
+?longneck AC .02 Does it have a long neck?
+?bigears AC .04 Does it have big ears?
+?trunk AC .005 Does it have a trunk?
+?hump AC .005 Does it have a hump?
+?mane AC .02 Does it have a mane?
+?claws AC .15 Does it have claws?
+?sharpteeth AC .15 Does it have sharp teeth?
+?venomous AC .02 Is it venomous or poisonous?
+?carnivore AC .2 Does it eat meat?
+?herbivore AC .3 Does it eat only plants?
+?nocturnal AC .08 Is it active mostly at night?
+?jungle ACFL .03 Is it found in the jungle or rainforest?
+?desert ACL .02 Is it found in the desert?
+?polar ACL .02 Does it live where it's freezing all year (polar regions)?
+?forest ACL .08 Is it found in forests?
+?mountains ACL .04 Is it found in the mountains?
+?grassland ACL .05 Is it found on grasslands or savanna?
+?zoo A .35 Would you see it at a zoo?
+?pet AC .08 Do people keep it as a pet?
+?domestic A .08 Is it domesticated?
+?herd A .25 Does it live in a group (herd, pack, flock)?
+?eggs AC .3,C=.02 Does it lay eggs?
+?climbs AC .1 Can it climb trees?
+?burrows A .05 Does it dig or live underground?
+?jumps AC .08 Is it known for jumping or hopping?
+?fast * .06 Is it fast?
+?slow AC .04 Is it slow?
+?strong PAC .08 Is it very strong?
+?endangered A .1 Is it endangered?
+?stings A .03 Can it sting or bite badly?
+?talks AC .02,C=.85 Can it talk?
+?dog AC .005 Is it a dog?
+?cat AC .005 Is it a cat?
+?bigcat AC .005 Is it a big cat (lion, tiger...)?
+?bear AC .005 Is it a bear?
+?horse AC .005 Is it a horse or pony?
+?monkey AC .005 Is it a monkey or ape?
+?rodent AC .01 Is it a rodent (mouse, rat, squirrel...)?
+?rabbit AC .005 Is it a rabbit?
+?duck AC .005 Is it a duck?
+?pig AC .005 Is it a pig?
+?snake AC .005 Is it a snake?
+?dragon AC .005 Is it a dragon?
+?cattle AC .005 Is it a cow, bull or ox?
+
+# ---------------------------------------------------------------- people and characters
+?male PC .5 Is it male?
+?female PC .5 Is it female?
+?child PC .03 Is it a child or a teenager?
+?old PC .15 Is it old (over 60)?
+?dead P .08 Has this person died?
+?before1900 P .04 Did this person live before 1900?
+?ww2 P .02 Is this person connected to World War II?
+?actor P .03 Is this person an actor or actress?
+?singer PC .02 Is it a singer?
+?musician PC .02 Does it play a musical instrument?
+?rapper P .01 Is this person a rapper?
+?band P .02 Was this person in a band?
+?composer P .01 Is this person a classical composer?
+?popstar P .02 Is this person a pop star?
+?rock P .02 Is it connected to rock music?
+?countrymusic P .01 Is it connected to country music?
+?dancer PC .02 Is it a dancer, or about dancing?
+?comedian P .02 Is this person a comedian?
+?tvhost P .02 Is this person a TV host?
+?online P .01 Did this person become famous online?
+?realitytv P .01 Is this person a reality-TV star?
+?model P .01 Is this person a fashion model?
+?director P .02 Is this person a film director?
+?athlete PC .03 Is it an athlete?
+?football PC .005 Does it play American football?
+?soccer PC .005 Does it play soccer (football)?
+?basketball PC .005 Does it play basketball?
+?baseball PC .005 Does it play baseball?
+?hockey PC .005 Does it play ice hockey?
+?tennis PC .005 Does it play tennis?
+?golf PC .005 Does it play golf?
+?fighter PC .01 Is it a fighter (boxing, wrestling, MMA)?
+?racer PC .01 Is it a racing driver?
+?olympics * .01 Is it related to the Olympics?
+?politician P .03 Is this person a politician?
+?president P .01 Has this person been President of the United States?
+?leader P .03 Has this person led a country?
+?royal PC .02 Is it a king, queen, prince or princess?
+?scientist PC .02 Is it a scientist?
+?inventor PC .02 Is it an inventor?
+?explorer PC .01 Is it an explorer?
+?doctor PC .02 Is it a doctor?
+?teacher PC .02 Is it a teacher?
+?cop PC .02 Is it a police officer or detective?
+?spy PC .01 Is it a spy?
+?criminal PC .02 Is it a criminal or outlaw?
+?pirate PC .005 Is it a pirate?
+?captain PC .01 Is it a captain (of a ship, crew or team)?
+?clown PC .005 Is it a clown?
+?cowboy PC .005 Is it a cowboy?
+?warrior PC .02 Is it a warrior, knight or soldier?
+?martialarts PC .01 Does it do martial arts?
+?writer PC .02 Is it a writer or poet?
+?painter PC .01 Is it a painter or sculptor?
+?philosopher P .01 Is this person a philosopher?
+?business P .02 Is this person a business leader or company founder?
+?chef PC .005 Is it a chef?
+?activist P .02 Is this person an activist?
+?religiousfig P .01 Is this person a religious leader or founder?
+?astronaut PC .005 Has it been to space?
+?nobel P .01 Has this person won a Nobel Prize?
+?oscar P .03 Has this person won an Oscar?
+?grammy P .03 Has this person won a Grammy?
+?famfamily P .02 Is it part of a famous family?
+?assassinated P .01 Was this person assassinated?
+?actionstar P .02 Is this person known for action movies?
+?blond PC .06 Does it have blond hair?
+?redhair PC .02 Does it have red hair?
+?blackhair PC .2,C=.15 Does it have black hair?
+?longhair PC .15 Does it have long hair?
+?bald PC .04 Is it bald?
+?beard PC .06 Does it have a beard or mustache?
+?glasses PC .04 Does it wear glasses?
+?hat PC .06 Does it usually wear a hat?
+?cape PC .01 Does it wear a cape?
+?mask PC .01 Does it wear a mask?
+?crown PC .01 Does it wear a crown or tiara?
+?tattoos P .04 Does this person have visible tattoos?
+?tall PC .06 Is it unusually tall?
+?short PC .04 Is it unusually short?
+?sword PC .02 Does it use a sword?
+?gun PC .02 Does it use a gun?
+?powers C .03 Does it have superpowers?
+?magic PC .01,C=.05 Does it use magic?
+?wishes C .005 Does it grant wishes?
+?sidekick C .05 Is it a sidekick?
+?haspet C .05 Does it have an animal sidekick or pet?
+?transforms C .02 Can it change its shape or form?
+?immortal C .02 Is it immortal?
+?timetravel C .005 Does it travel through time?
+?sings C .05 Does it sing in its story?
+?orphan C .04 Is it an orphan?
+?romance C .08 Is it connected to love or romance?
+?castle C .03 Is it connected to a castle or palace?
+?monster C .03 Is it a monster?
+?alien C .01 Is it an alien?
+?undead C .01 Is it a ghost, zombie or vampire?
+?deity C .01 Is it a god or goddess?
+?myth C .02 Is it from myth or legend?
+?fairytale C .02 Is it from a fairy tale?
+?bible C .01 Is it from the Bible?
+?toon C .2 Is it animated (a cartoon)?
+?movie C .3 Is it from a movie?
+?tvshow C .15 Is it from a TV show?
+?book C .06 Is it from a book?
+?comic C .03 Is it from a comic book?
+?vgame C .03 Is it from a video game?
+?anime C .02 Is it from an anime?
+?sitcom C .02 Is it from a sitcom?
+?scifi C .02 Is it from science fiction?
+?fantasy C .04 Is it from a fantasy world?
+?horror C .02 Is it from a horror story?
+?mascot C .02 Is it a mascot, or from an advert?
+?superhero C .02 Is it a superhero?
+?mainchar C .5 Is it the main character of its story?
+
+# franchises (they work across kinds: actors, characters, toys, places)
+?disney * .01 Is it connected to Disney?
+?pixar * .005 Is it from a Pixar movie?
+?dreamworks * .005 Is it from a DreamWorks movie?
+?marvel * .005 Is it connected to Marvel?
+?dc * .005 Is it connected to DC Comics (Batman, Superman...)?
+?starwars * .005 Is it connected to Star Wars?
+?startrek * .003 Is it connected to Star Trek?
+?harrypotter * .003 Is it connected to Harry Potter?
+?tolkien * .003 Is it from The Lord of the Rings or The Hobbit?
+?nintendo * .005 Is it connected to Nintendo?
+?mario * .003 Is it from the Super Mario games?
+?pokemon * .003 Is it a Pokemon, or from Pokemon?
+?simpsons * .003 Is it from The Simpsons?
+?looney * .003 Is it a Looney Tunes character?
+?muppet * .003 Is it a Muppet, or from Sesame Street?
+?nickelodeon * .003 Is it from Nickelodeon?
+?greekmyth * .003 Is it from Greek or Roman mythology?
+?norse * .002 Is it from Norse mythology?
+?shakespeare * .002 Is it from a Shakespeare play?
+?sherlock * .002 Is it connected to Sherlock Holmes?
+
+# ---------------------------------------------------------------- geography (any kind: born in, from, found in, located in)
+?us * .05 Is it from (or in) the USA?
+?namerica * .05 Is it from (or in) North America?
+?canada * .005 Is it from (or in) Canada?
+?mexico * .005 Is it from (or in) Mexico?
+?latam * .02 Is it from Latin America?
+?europe * .05 Is it from (or in) Europe?
+?uk * .02 Is it from (or in) Britain?
+?france * .01 Is it from (or in) France?
+?germany * .01 Is it from (or in) Germany?
+?italy * .01 Is it from (or in) Italy?
+?spain * .005 Is it from (or in) Spain?
+?russia * .005 Is it from (or in) Russia?
+?greece * .003 Is it from (or in) Greece?
+?asia * .04 Is it from (or in) Asia?
+?china * .01 Is it from (or in) China?
+?japan * .01 Is it from (or in) Japan?
+?india * .005 Is it from (or in) India?
+?korea * .003 Is it from (or in) Korea?
+?middleeast * .01 Is it from (or in) the Middle East?
+?africa * .02 Is it from (or in) Africa?
+?egypt * .003 Is it from (or in) Egypt?
+?oceania * .02 Is it from (or in) Australia or New Zealand?
+?tropical * .03 Is it tropical?
+?english L .2 Is English spoken there?
+
+# ---------------------------------------------------------------- places
+?country L .05 Is it a country?
+?iscity L .05 Is it a city?
+?capital L .03 Is it a capital city?
+?state L .02 Is it a US state?
+?island * .02 Is it an island, or from one?
+?continent L .01 Is it a continent?
+?building L .15 Is it a building or structure?
+?landmark L .2 Is it a famous landmark?
+?mountain L .02 Is it a mountain or mountain range?
+?river L .02 Is it a river, lake or waterfall?
+?coast L .25 Is it on the coast?
+?tourist L .3 Do lots of tourists visit it?
+?populous L .1 Do more than 10 million people live there?
+?planet * .005 Is it a planet?
+?publicplace L .3 Is it a public place anyone can visit?
+?shop L .02 Is it a shop or a business?
+?work L .3 Do people work there?
+?sleep L .02 Do people sleep there?
+?park L .03 Is it a park?
+?hasroof L .3 Does it have a roof?
+
+# ---------------------------------------------------------------- food and plants
+?fruit F .02 Is it a fruit?
+?vegetable F .02 Is it a vegetable?
+?meat F .03 Does it contain meat?
+?seafood F .01 Is it seafood?
+?dairy F .03 Is it made from milk?
+?cheese F .02 Does it have cheese in it?
+?dough F .03 Is it made with bread or dough?
+?dessert F .03 Is it a dessert?
+?candy F .02 Is it candy?
+?snack F .08 Is it a snack?
+?breakfast F .05 Do people eat it for breakfast?
+?fastfood F .02 Is it fast food?
+?fried F .04 Is it fried?
+?raw F .15 Do you eat it raw?
+?cooked F .25 Do you usually cook it?
+?alcohol F .005 Does it contain alcohol?
+?caffeine F .005 Does it have caffeine?
+?bowl F .08 Do you eat it from a bowl?
+?hands F .25 Do you eat it with your hands?
+?grain F .03 Is it made from grain (wheat, rice, corn)?
+?nut F .01 Is it a nut, or made from nuts?
+?seeds F .1 Does it have seeds you can see?
+?peel F .08 Do you peel it before eating?
+?ontree F .03 Does it grow on a tree?
+?underground F .02 Does it grow underground?
+?tree * .01 Is it a tree?
+?flower * .01 Is it a flower?
+?spice F .01 Is it an herb or spice?
+?mushroom F .005 Is it a mushroom or fungus?
+?sweet F .1 Is it sweet?
+?salty F .08 Is it salty?
+?sour F .02 Is it sour?
+?spicy F .02 Is it spicy?
+?healthy F .3 Is it healthy?
+?noodle F .005 Is it noodles or pasta?
+?sandwich F .005 Is it a sandwich?
+?soup F .005 Is it a soup?
+?sauce F .01 Is it a sauce or spread?
+?juicy F .1 Is it juicy?
+?crunchy F .1 Is it crunchy?
+?frozen F .01 Is it served frozen?
+?party F .05 Is it served at parties?
+
+# ---------------------------------------------------------------- something else
+?activity O .05 Is it something you do (an activity)?
+?team O .02 Is it played in teams?
+?event O .03 Is it an event?
+?holiday O .01 Is it a holiday?
+?concept O .1 Is it an idea or concept?
+?feeling O .01 Is it a feeling or emotion?
+?weather O .02 Is it a kind of weather?
+?bodypart O .02 Is it a part of the body?
+?job O .02 Is it a job?
+?language O .01 Is it a language?
+?color O .01 Is it a color?
+?material O .03 Is it a material or substance?
+?element O .01 Is it a chemical element?
+?genre O .02 Is it a style of music or art?
+?illness O .01 Is it an illness?
+?timeperiod O .02 Is it a period of time?
+?invisible O .05 Is it invisible?
+?touchable O .4 Can you touch it?
+?company * .01 Is it a company or brand?
+?isfilm O .01 Is it a movie?
+?isshow O .01 Is it a TV show?
+?isbook O .01 Is it a book?
+?isvgame O .01 Is it a video game?
+?isband O .01 Is it a band?
+?issong O .01 Is it a song?
+?board O .02 Is it played on a board or table?
+?cards O .01 Is it played with cards?
+?winter O .02 Is it done in winter or on ice?
+?skill O .1 Does it take a lot of skill?
+?star O .01 Is it a star, or found among the stars?
+?transport O .02 Is it a way of getting around?
+?pleasant O .4 Is it something pleasant?
+?longtime O .1 Does it last longer than a day?
+?number O .02 Is it a number, or about counting?
+?shape O .02 Is it a shape?
+?onface O .02 Is it on your face?
+?limb O .02 Is it part of an arm or a leg?
+?lowerbody O .03 Is it below your waist?
+?insidebody O .02 Is it inside your body?
+?uniform O .15 Do they usually wear a uniform?
+?dark * .03 Is it dark?
+?loud O .05 Is it loud?
+
+# ---------------------------------------------------------------- macros
+=m male -female
+=f female -male
+=both ~male ~female
+=it -male -female
+
+# ---------------------------------------------------------------- kind implications
+>@P person human living real -fictional -animal -plant -place -manmade -edible legs2
+>@C fictional -real -person
+>@A animal living natural real selfmove -manmade -place -plant -fictional
+>@F real -person -fictional -place selfmove=.02
+>@T manmade real -living -person -fictional -place -natural -animal
+>@L place real -person -fictional -animal -edible -handheld selfmove=.01
+>@O real
+
+# ---------------------------------------------------------------- implications
+>us namerica english?
+>canada namerica
+>mexico namerica latam
+>uk europe
+>france europe
+>germany europe
+>italy europe
+>spain europe
+>greece europe
+>russia europe?
+>china asia
+>japan asia
+>india asia
+>korea asia
+>middleeast asia?
+>egypt africa middleeast?
+>human legs2
+>rapper music singer?
+>singer music
+>musician music
+>band music musician?
+>composer music musician
+>popstar music singer
+>rock music musician?
+>countrymusic music singer
+>dancer music?
+>athlete sport
+>football athlete ball us
+>soccer athlete ball
+>basketball athlete ball tall?
+>baseball athlete ball
+>hockey athlete snow?
+>tennis athlete ball
+>golf athlete ball
+>fighter athlete strong?
+>racer sport car fast
+>president politician leader us politics
+>leader politics
+>politician politics
+>royal royalty rich?
+>scientist science smart?
+>inventor science?
+>astronaut space
+>doctor medical
+>pirate criminal water?
+>painter art
+>business money rich?
+>religiousfig religious
+>superhero hero powers?
+>deity myth? immortal? powers?
+>greekmyth myth greece
+>norse myth europe
+>undead scary?
+>monster scary?
+>mammal animal
+>bird animal wings feathers eggs legs2 -fur
+>fish animal swims water -legs4 -fur nolegs
+>reptile animal scales? -fur
+>amphibian animal water eggs
+>bug animal
+>dinosaur reptile? extinct ancient
+>dog mammal fur tail legs4
+>cat mammal fur tail legs4
+>bigcat cat carnivore sharpteeth claws dangerous
+>bear mammal fur legs4 claws
+>horse mammal fur tail legs4 mane? herbivore
+>monkey mammal fur
+>rodent mammal fur tail
+>rabbit mammal fur legs4 jumps herbivore bigears
+>duck bird swims water
+>pig mammal legs4
+>cattle mammal legs4 herbivore farm
+>snake reptile nolegs long scales -legs4
+>seacreature water
+>fruit edible plant? sweet? food
+>vegetable edible plant? healthy food
+>meat edible food
+>seafood edible water? food
+>dessert edible sweet food
+>candy edible sweet snack kids?
+>dairy edible food
+>cheese dairy
+>drink edible liquid
+>alcohol drink?
+>fastfood edible food
+>tree plant living natural big
+>flower plant living natural
+>mushroom living natural
+>spice edible food
+>noodle edible food grain
+>sandwich edible food dough hands
+>soup edible food liquid? bowl hot?
+>country place
+>iscity place
+>capital iscity
+>state place us
+>continent place huge
+>planet space huge round natural
+>building manmade? big
+>vehicle manmade selfmove? ride?
+>aircraft flies
+>boat water
+>machine manmade
+>instrument music
+>appliance electric indoors
+>jewelry wear
+>onhead wear
+>onfeet wear pair
+>screen electric
+>robot machine? electric?
+>holiday event celebration
+>after2000 modern
+>isfilm movie=.5
+>isband music group
+>issong music
+>element material
+>illness medical
+>language communicate

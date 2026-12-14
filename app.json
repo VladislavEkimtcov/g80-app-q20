@@ -1,0 +1,2 @@
+{"id":"q20","name":"20 Questions","version":1,"exec":"bin/q20","icon":"data/icon.png",
+ "protocol":"g80app/1","min_free_mb":24,"order":10,"lang":["en"]}
