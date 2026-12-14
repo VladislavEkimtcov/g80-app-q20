@@ -22,6 +22,22 @@ If `g80-platform/build/sdk/libg80app.a` (or `build/host/sdk/libg80app.a`) is mis
 python3 tools/q20card/q20_sim.py  # simulated players (win rate, question count, timing)
 ```
 
+## Releasing
+
+1. Bump [`VERSION`](VERSION) to `X.Y.Z`, commit, tag `vX.Y.Z`, and push the tag:
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin main vX.Y.Z
+   ```
+
+   The release workflow checks that the tag equals `v$(cat VERSION)`, runs `./test.sh` and `./package.sh`, and attaches `dist/q20-X.Y.Z.g80pkg` to the GitHub Release.
+2. List the release in `g80-source` with:
+
+   ```bash
+   tools/g80source.py add <Release asset URL>
+   ```
+
 ## Credits
 
 The Python original in [`games/q20`](games/q20) is based on work by Andy Freeland and Dan Levy (MIT, see [`games/q20/LICENSE`](games/q20/LICENSE)).
