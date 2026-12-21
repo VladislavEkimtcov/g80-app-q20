@@ -6,6 +6,7 @@
 set -euo pipefail
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 G80_PLATFORM="${G80_PLATFORM:-$D/../g80-platform}"
+G80_SAFETY="${G80_SAFETY:-$D/../g80-safety}"
 # shellcheck source=../g80-platform/tools/toolchain.sh
 source "$G80_PLATFORM/tools/toolchain.sh"
 SDK="$G80_PLATFORM/sdk/c"
@@ -37,14 +38,15 @@ ensure_base_db() {
 build_target() {
     local out="$D/build/q20" tools="$D/build/q20_tools" objs=() cli_objs=() s
     [ -f "$G80_PLATFORM/build/sdk/libg80app.a" ] || "$G80_PLATFORM/build.sh"
+    [ -f "$G80_SAFETY/build/target/libg80safety.a" ] || "$G80_SAFETY/build.sh" target
     mkdir -p "$out/obj" "$out/bin" "$out/data" "$tools"
     for s in q20app q20cli q20model q20game q20search q20store; do
-        xcc -c "$D/$s.c" -I"$D" $("$SDK/flags.sh" target-cflags) -o "$out/obj/$s.o"
+        xcc -c "$D/$s.c" -I"$D" $("$SDK/flags.sh" target-cflags) $("$G80_SAFETY/flags.sh" target-cflags) -o "$out/obj/$s.o"
     done
     for s in "${APP_SRCS[@]}"; do objs+=("$out/obj/$s.o"); done
     for s in "${CLI_SRCS[@]}"; do cli_objs+=("$out/obj/$s.o"); done
     # shellcheck disable=SC2046
-    xlink "$out/bin/q20.tmp" "${objs[@]}" "$("$SDK/flags.sh" target-lib)" -- $("$SDK/flags.sh" target-xlibs) sqlite3
+    xlink "$out/bin/q20.tmp" "${objs[@]}" "$("$G80_SAFETY/flags.sh" target-lib)" "$("$SDK/flags.sh" target-lib)" -- $("$SDK/flags.sh" target-xlibs) sqlite3
     mv -f "$out/bin/q20.tmp" "$out/bin/q20"
     xlink "$tools/q20cli.tmp" "${cli_objs[@]}" "$("$SDK/flags.sh" target-lib)" -- sqlite3 m rt
     mv -f "$tools/q20cli.tmp" "$tools/q20cli"
@@ -59,12 +61,14 @@ build_target() {
 build_host() {
     local out="$D/build/host/q20" srcs=() clis=() s sql_lib=""
     [ -f "$G80_PLATFORM/build/host/sdk/libg80app.a" ] || "$G80_PLATFORM/build.sh"
+    [ -f "$G80_SAFETY/build/host/libg80safety.a" ] || "$G80_SAFETY/build.sh" host
     mkdir -p "$out" "$out/data"
     if [ -d "$G80_BREW/opt/sqlite/lib" ]; then sql_lib="-L$G80_BREW/opt/sqlite/lib"; fi
     for s in "${APP_SRCS[@]}"; do srcs+=("$D/$s.c"); done
     for s in "${CLI_SRCS[@]}"; do clis+=("$D/$s.c"); done
     # shellcheck disable=SC2046,SC2086
-    hcc -I"$D" -o "$out/q20" "${srcs[@]}" $("$SDK/flags.sh" host-cflags) $("$SDK/flags.sh" host-libs) $sql_lib -lsqlite3
+    hcc -I"$D" -o "$out/q20" "${srcs[@]}" "$("$G80_SAFETY/flags.sh" host-lib)" \
+        $("$G80_SAFETY/flags.sh" host-cflags) $("$SDK/flags.sh" host-cflags) $("$SDK/flags.sh" host-libs) $sql_lib -lsqlite3
     # shellcheck disable=SC2086
     hcc -I"$D" -I"$SDK" -o "$out/q20cli" "${clis[@]}" "$SDK/g80_rng.c" $sql_lib -lsqlite3 -lm
     # shellcheck disable=SC2086

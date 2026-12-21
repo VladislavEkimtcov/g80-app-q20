@@ -14,6 +14,7 @@ jobs:
       contents: write
     env:
       G80_PLATFORM: ${{ github.workspace }}/g80-platform
+      G80_SAFETY: ${{ github.workspace }}/g80-safety
     steps:
       - name: Checkout app
         uses: actions/checkout@v4
@@ -33,6 +34,12 @@ jobs:
         with:
           repository: VladislavEkimtcov/g80-platform
           path: g80-platform
+
+      - name: Checkout g80-safety
+        uses: actions/checkout@v4
+        with:
+          repository: VladislavEkimtcov/g80-safety
+          path: g80-safety
 
       - name: Install llvm and lld
         run: brew install llvm lld

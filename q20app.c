@@ -17,6 +17,7 @@
 #include <unistd.h>
 
 #include "g80app.h"
+#include "g80_safety.h"
 #include "q20core.h"
 #include "q20search.h"
 #include "q20store.h"
@@ -147,8 +148,31 @@ typedef struct q20_app_st {
     unsigned debounce_ms;
     int have_seed;
     int64_t fixed_seed;
+    g80_safety safety;
     char title[64];
 } q20_app_st;
+
+static g80_safety_style q20_safety_style(void)
+{
+    g80_safety_style st = g80_safety_style_dark();
+    /* Match 20 Questions' cyan / deep-navy palette */
+    st.scrim       = 0x040d18e4u;
+    st.card_bg     = 0x0d1f33ffu;
+    st.card_border = 0x00e6ffccu;
+    st.badge_bg    = 0x3b2a0effu;
+    st.badge_text  = 0xffc857ffu;
+    st.accent      = 0xf5a623ffu;
+    st.title_col   = COL_WHITE;
+    st.body_col    = 0xcad9e8ffu;
+    st.hint_col    = COL_GREY;
+    st.btn_fill    = COL_GO;
+    st.btn_pressed = 0x095c80ffu;
+    st.btn_text    = COL_WHITE;
+    st.btn_focus   = COL_CYAN;
+    st.body        = "Please do not play 20 Questions while driving. "
+                     "Shift into Park (P) or confirm you are a passenger to continue.";
+    return st;
+}
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -915,6 +939,7 @@ static void on_draw(g80_app *a, cairo_t *cr, void *ud)
     }
     for (i = 0; i < st->nbtns; i++)
         draw_btn(cr, &st->btns[i], i == st->focus, i == st->pressed);
+    g80_safety_draw(&st->safety, cr);
 }
 
 /* ---------------------------------------------------------------- button execution */
@@ -1113,10 +1138,19 @@ static void handle_back(q20_app_st *st)
     g80_redraw(st->a);
 }
 
+static void on_parked(g80_app *a, int parked, void *ud)
+{
+    q20_app_st *st = ud;
+    (void)a;
+    g80_safety_on_parked(&st->safety, parked);
+}
+
 static void on_key(g80_app *a, g80_key key, g80_keystate state, int n, void *ud)
 {
     q20_app_st *st = ud;
     (void)a;
+    if (g80_safety_on_key(&st->safety, key, state, n))
+        return;
     if (state != G80_PRESS)
         return;
     switch (key) {
@@ -1168,6 +1202,8 @@ static void on_pointer(g80_app *a, g80_ptr kind, int x, int y, void *ud)
     q20_app_st *st = ud;
     int was = st->pressed;
     (void)a;
+    if (g80_safety_on_pointer(&st->safety, kind, x, y))
+        return;
     rebuild_layout(st);
     if (kind == G80_PTR_UP)
         st->pressed = -1;
@@ -1182,6 +1218,8 @@ static void on_tap(g80_app *a, int x, int y, void *ud)
     q20_app_st *st = ud;
     uint64_t now = g80_now_ms(a);
     int i;
+    if (g80_safety_on_tap(&st->safety, x, y))
+        return;
     if (st->debounce_ms > 0 && st->last_tap_ms > 0 && now - st->last_tap_ms < st->debounce_ms)
         return;
     rebuild_layout(st);
@@ -1226,6 +1264,10 @@ int main(int argc, char **argv)
     st.a = g80_init(&argc, argv, "q20");
     if (!st.a)
         return 1;
+    {
+        g80_safety_style sst = q20_safety_style();
+        g80_safety_init(&st.safety, st.a, "q20", &sst);
+    }
     st.focus = -1;
     st.pressed = -1;
     st.exact_oid = -1;
@@ -1288,5 +1330,6 @@ int main(int argc, char **argv)
     cb.on_tap = on_tap;
     cb.on_fg = on_fg;
     cb.on_quit = on_quit;
+    cb.on_parked = on_parked;
     return g80_run(st.a, &cb, &st);
 }
