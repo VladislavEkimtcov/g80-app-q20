@@ -20,6 +20,6 @@ Tests before commit: `./build.sh target && ./build.sh host && ./test.sh && pytho
 Versions: `app.json` `"version"` is bumped on every code change (rules: `g80-platform/AGENTS.md`). After changing the seed DSL, run `python3 tools/q20card/build_db.py`, then `python3 tools/q20card/q20_sim.py`, before shipping.
 
 Commit to main only when the owner asks. Never push unless told.
-Not the owner's agent? Open a pull request for a person to review, and never push to `main` ([CONTRIBUTING.md](CONTRIBUTING.md)).
+Guest contributors (not added to this repository) and their agents: pull requests only, never a push to `main` ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Cards that need a human at the car follow `g80-platform/docs/guided_cards.md` (the "cards command the owner" rules).
