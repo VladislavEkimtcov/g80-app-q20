@@ -51,6 +51,60 @@ done
 cmp -s "$T/basic/03_ask1.png" "$T/basic/04_ask_jog.png" && fail "jog did not change focus on ask screen"
 [ -f "$T/save_basic/q20.db" ] || fail "save/q20.db was not created on first start"
 
+# The side menu: MENU opens it over the question; BACK, MENU, LEFT and a tap beside it close it and undo nothing
+cat > "$T/s3.txt" <<'S'
+tap 900 550
+wait 500
+tap 200 430
+wait 500
+shot 01_ask
+key menu press
+shot 02_menu
+key back press
+shot 03_back
+key menu press
+key menu press
+shot 04_menu_again
+key menu press
+key left press
+shot 05_left
+tap 1164 48
+shot 06_button
+wait 500
+tap 300 300
+shot 07_beside
+expect-title Question 2
+key menu press
+key jog press 5
+key push press
+shot 08_quit_armed
+key jog press -1
+shot 09_new_game
+key jog press 1
+shot 10_disarmed
+key jog press -1
+key push press
+expect-title Question 1
+shot 11_new
+wait 500
+tap 200 430
+expect-title Question 2
+key menu press
+wait 500
+tap 900 200
+wait 500
+shot 12_armed_by_tap
+tap 900 200
+shot 13_never
+S
+run "$T/menu" "$T/s3.txt" G80_Q20_SEED=7
+for s in 03_back 04_menu_again 05_left 07_beside; do cmp -s "$T/menu/01_ask.png" "$T/menu/$s.png" || fail "$s: the menu is still there, or the question changed"; done
+cmp -s "$T/menu/02_menu.png" "$T/menu/01_ask.png" && fail "MENU did not open the menu"
+cmp -s "$T/menu/02_menu.png" "$T/menu/06_button.png" || fail "the Menu button opens another menu than MENU"
+cmp -s "$T/menu/08_quit_armed.png" "$T/menu/10_disarmed.png" && fail "Quit stayed armed after the dial moved"
+[ -s "$T/menu/12_armed_by_tap.png" ] && [ ! -e "$T/menu/13_never.png" ] || fail "Quit must quit at the second tap, not at the first"
+grep -q '^back-unhandled' "$T/menu/proto.txt" && fail "BACK in the menu left the app"
+
 # Safety disclaimer (not in P, tap passenger, deposit file)
 cat > "$T/s2.txt" <<'S'
 shot 01_safety_not_parked

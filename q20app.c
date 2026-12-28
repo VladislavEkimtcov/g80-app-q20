@@ -3,10 +3,10 @@
  * Port of games/q20/q20.py to the 1280x627 content area with touch + jog + push + BACK:
  *   - First start copies data/q20.db -> save/q20.db (Documents/q20/q20.db) and upgrades on build_id change.
  *   - Screens: title, kind, ask, guess, won (with contradictions), pick (3x3 candidates), keyboard
- *     (SQL name search suggestions + teaching new things), thanks, and pause menu.
+ *     (SQL name search suggestions + teaching new things), thanks, and the side menu.
  *   - Controls: touch (350 ms bumpy-road debounce in X mode), jog spin moves focus among buttons,
  *     tilts move spatially, push selects, BACK undoes the last answer (or leaves from the title screen),
- *     MENU opens/closes the pause menu.
+ *     MENU opens/closes the side menu (BACK, LEFT and a tap beside it close it, too).
  *   - Launcher tile status: "Question n" / "Won n" via g80_set_title().
  */
 #include <math.h>
@@ -71,11 +71,9 @@ enum {
 typedef enum {
     ACT_NONE = 0,
     ACT_MENU,
-    ACT_RESUME,
     ACT_QUIT,
     ACT_START,
     ACT_AGAIN,
-    ACT_NEWGAME,
     ACT_KIND,
     ACT_ANSWER,
     ACT_UNDO,
@@ -116,7 +114,8 @@ typedef struct q20_app_st {
     int rw_db;
 
     int screen;
-    int menu;
+    int menu;               /* the side menu is open; side: its rows MR_* */
+    g80_side side;
     int quit_armed;
     int qid;
     int guess_oid;
@@ -151,6 +150,10 @@ typedef struct q20_app_st {
     g80_safety safety;
     char title[64];
 } q20_app_st;
+
+enum { MR_RESUME, MR_NEWGAME, MR_QUIT, MR_N };
+/* the SDK's side menu in 20 Questions' deep navy and cyan */
+static const g80_side_style SIDE_STYLE = { 0x0d1f33ffu, 0x23384fffu, COL_CYAN, 0x0d80b3ffu, 0x095c80ffu };
 
 static g80_safety_style q20_safety_style(void)
 {
@@ -276,9 +279,7 @@ static void set_default_focus(q20_app_st *st)
     for (i = 0; i < st->nbtns; i++) {
         const ui_btn *b = &st->btns[i];
         if (!b->focusable || b->disabled) continue;
-        if (st->menu) {
-            if (b->act == ACT_RESUME) { best = i; break; }
-        } else if (st->screen == SCR_TITLE) {
+        if (st->screen == SCR_TITLE) {
             if (b->act == ACT_START) { best = i; break; }
         } else if (st->screen == SCR_ASK) {
             if (b->act == ACT_ANSWER && b->arg == Q20_YES) { best = i; break; }
@@ -560,17 +561,6 @@ static void add_menu_btn(q20_app_st *st)
 static void rebuild_layout(q20_app_st *st)
 {
     st->nbtns = 0;
-    if (st->menu) {
-        row_item rowb[3] = {
-            { SMALL, st->quit_armed ? "Tap again to quit" : "Quit", NULL,
-              st->quit_armed ? COL_NO : COL_DIM, ACT_QUIT, 0, 0 },
-            { WIDE, "New game", NULL, COL_UNSURE, ACT_NEWGAME, 0, 0 },
-            { WIDE, "Resume", NULL, COL_GO, ACT_RESUME, 0, 0 },
-        };
-        layout_row(st, ROW_B_Y, ROW_H, rowb, 3);
-        return;
-    }
-
     switch (st->screen) {
     case SCR_ERROR: {
         row_item rowb[2] = {
@@ -894,19 +884,26 @@ static void draw_thanks(q20_app_st *st, cairo_t *cr)
     g80_text_box(cr, G80_FONT_REGULAR, 30, 18, 40, 330, 1200, 44, G80_ALIGN_CENTER, COL_GREY, line);
 }
 
-static void draw_menu_overlay(q20_app_st *st, cairo_t *cr)
+static void draw_menu(q20_app_st *st, cairo_t *cr)
 {
-    char nbuf[32], line[224];
-    long long games = st->store->stats[Q20_ST_GAMES];
+    const g80_side_row rows[MR_N] = {
+        { "Resume", NULL, G80_SIDE_PLAIN, 0 }, { "New game", NULL, G80_SIDE_PLAIN, 0 },
+        { st->quit_armed ? "Tap again to quit" : "Quit", NULL, G80_SIDE_PLAIN, 0 },
+    };
+    const char *const name[4] = { "Games", "Me / you", "Things I know", "Average questions" };
+    char val[4][64];
     long long me = st->store->stats[Q20_ST_ME];
-    long long you = st->store->stats[Q20_ST_YOU];
-    double avg = me > 0 ? (double)st->store->stats[Q20_ST_QSUM] / (double)me : 0.0;
-    g80_fill_background(cr, W, H);
-    g80_text_box(cr, G80_FONT_BOLD, 76, 40, 40, 44, 1200, 96, G80_ALIGN_CENTER, COL_CYAN, "Paused");
-    fmt_thousands(st->model->n, nbuf, sizeof nbuf);
-    snprintf(line, sizeof line, "Games %lld" DOT "Me %lld" DOT "You %lld" DOT "I know %s things" DOT "Avg %.1f questions",
-             games, me, you, nbuf, avg);
-    g80_text_box(cr, G80_FONT_REGULAR, 32, 18, 40, 180, 1200, 60, G80_ALIGN_CENTER, COL_WHITE, line);
+    double y = MR_N * G80_SIDE_ROW + 100;
+    int i;
+    snprintf(val[0], sizeof val[0], "%lld", (long long)st->store->stats[Q20_ST_GAMES]);
+    snprintf(val[1], sizeof val[1], "%lld / %lld", me, (long long)st->store->stats[Q20_ST_YOU]);
+    fmt_thousands(st->model->n, val[2], sizeof val[2]);
+    snprintf(val[3], sizeof val[3], "%.1f", me > 0 ? (double)st->store->stats[Q20_ST_QSUM] / (double)me : 0.0);
+    g80_side_draw(cr, &st->side, rows, 0, H);
+    for (i = 0; i < 4; i++) {
+        g80_text(cr, G80_FONT_REGULAR, 30, G80_SIDE_X + 36, y + i * 56, COL_GREY, name[i]);
+        g80_text(cr, G80_FONT_BOLD, 30, W - 36 - g80_text_width(cr, G80_FONT_BOLD, 30, val[i]), y + i * 56, COL_WHITE, val[i]);
+    }
 }
 
 static void on_draw(g80_app *a, cairo_t *cr, void *ud)
@@ -916,33 +913,60 @@ static void on_draw(g80_app *a, cairo_t *cr, void *ud)
     (void)a;
     g80_fill_background(cr, W, H);
     rebuild_layout(st);
-    if (st->menu) {
-        draw_menu_overlay(st, cr);
-    } else {
-        switch (st->screen) {
-        case SCR_TITLE: draw_title(st, cr); break;
-        case SCR_KIND: draw_kind(st, cr); break;
-        case SCR_ASK: draw_ask(st, cr); break;
-        case SCR_GUESS: draw_guess(st, cr); break;
-        case SCR_WON: draw_won(st, cr); break;
-        case SCR_PICK: draw_pick(st, cr); break;
-        case SCR_KEYBOARD: draw_keyboard(st, cr); break;
-        case SCR_THANKS: draw_thanks(st, cr); break;
-        case SCR_ERROR:
-            g80_text_box(cr, G80_FONT_BOLD, 56, 32, 60, 80, 1160, 80, G80_ALIGN_CENTER, COL_CYAN,
-                         "20 Questions");
-            g80_text_box(cr, G80_FONT_REGULAR, 32, 20, 60, 190, 1160, 180, G80_ALIGN_CENTER, COL_WHITE,
-                         st->err_msg);
-            break;
-        default: break;
-        }
+    switch (st->screen) {
+    case SCR_TITLE: draw_title(st, cr); break;
+    case SCR_KIND: draw_kind(st, cr); break;
+    case SCR_ASK: draw_ask(st, cr); break;
+    case SCR_GUESS: draw_guess(st, cr); break;
+    case SCR_WON: draw_won(st, cr); break;
+    case SCR_PICK: draw_pick(st, cr); break;
+    case SCR_KEYBOARD: draw_keyboard(st, cr); break;
+    case SCR_THANKS: draw_thanks(st, cr); break;
+    case SCR_ERROR:
+        g80_text_box(cr, G80_FONT_BOLD, 56, 32, 60, 80, 1160, 80, G80_ALIGN_CENTER, COL_CYAN,
+                     "20 Questions");
+        g80_text_box(cr, G80_FONT_REGULAR, 32, 20, 60, 190, 1160, 180, G80_ALIGN_CENTER, COL_WHITE,
+                     st->err_msg);
+        break;
+    default: break;
     }
     for (i = 0; i < st->nbtns; i++)
-        draw_btn(cr, &st->btns[i], i == st->focus, i == st->pressed);
+        draw_btn(cr, &st->btns[i], i == st->focus && !st->menu, i == st->pressed);
+    if (st->menu) draw_menu(st, cr);
     g80_safety_draw(&st->safety, cr);
 }
 
 /* ---------------------------------------------------------------- button execution */
+
+static void menu_set(q20_app_st *st, int on)
+{
+    st->menu = on;
+    st->quit_armed = 0;
+    st->pressed = -1;
+    st->side.style = &SIDE_STYLE;
+    g80_side_open(&st->side, MR_N);
+    g80_redraw(st->a);
+}
+
+static void new_game_asked(q20_app_st *st)
+{
+    if (st->game && !st->recorded && st->game->nev > 0)
+        g80_log("game abandoned");
+    start_new_game(st);
+}
+
+static void menu_pick(q20_app_st *st, int row)
+{
+    st->side.sel = row;
+    if (row == MR_QUIT && st->quit_armed) {
+        g80_quit(st->a);
+        return;
+    }
+    st->quit_armed = row == MR_QUIT;
+    if (row == MR_RESUME) menu_set(st, 0);
+    else if (row == MR_NEWGAME) new_game_asked(st);
+    g80_redraw(st->a);
+}
 
 static void activate_btn(q20_app_st *st, const ui_btn *b)
 {
@@ -952,14 +976,7 @@ static void activate_btn(q20_app_st *st, const ui_btn *b)
         st->quit_armed = 0;
     switch (b->act) {
     case ACT_MENU:
-        st->menu = 1;
-        set_default_focus(st);
-        g80_redraw(st->a);
-        break;
-    case ACT_RESUME:
-        st->menu = 0;
-        set_default_focus(st);
-        g80_redraw(st->a);
+        menu_set(st, 1);
         break;
     case ACT_QUIT:
         if (st->quit_armed) {
@@ -972,9 +989,6 @@ static void activate_btn(q20_app_st *st, const ui_btn *b)
         break;
     case ACT_START:
     case ACT_AGAIN:
-    case ACT_NEWGAME:
-        if (b->act == ACT_NEWGAME && st->game && !st->recorded && st->game->nev > 0)
-            g80_log("game abandoned");
         start_new_game(st);
         break;
     case ACT_KIND:
@@ -1104,12 +1118,6 @@ static void move_focus_dir(q20_app_st *st, int dx, int dy)
 
 static void handle_back(q20_app_st *st)
 {
-    if (st->menu) {
-        st->menu = 0;
-        set_default_focus(st);
-        g80_redraw(st->a);
-        return;
-    }
     if (st->screen == SCR_TITLE || st->screen == SCR_ERROR) {
         g80_back_unhandled(st->a);
         return;
@@ -1153,16 +1161,20 @@ static void on_key(g80_app *a, g80_key key, g80_keystate state, int n, void *ud)
         return;
     if (state != G80_PRESS)
         return;
+    if (st->menu) {
+        int d = key == G80_KEY_JOG || key == G80_KEY_TUNE ? n : key == G80_KEY_UP ? -1 : key == G80_KEY_DOWN ? 1 : 0;
+        if (key == G80_KEY_BACK || key == G80_KEY_MENU || key == G80_KEY_LEFT) menu_set(st, 0);
+        else if (key == G80_KEY_PUSH || key == G80_KEY_TUNE_PUSH) menu_pick(st, st->side.sel);
+        else if (d) { g80_side_move(&st->side, H, d); st->quit_armed = 0; g80_redraw(st->a); }
+        return;
+    }
     switch (key) {
     case G80_KEY_BACK:
         handle_back(st);
         break;
     case G80_KEY_MENU:
         if (st->screen != SCR_ERROR && st->screen != SCR_TITLE) {
-            st->menu = !st->menu;
-            st->quit_armed = 0;
-            set_default_focus(st);
-            g80_redraw(st->a);
+            menu_set(st, 1);
         }
         break;
     case G80_KEY_JOG:
@@ -1204,6 +1216,10 @@ static void on_pointer(g80_app *a, g80_ptr kind, int x, int y, void *ud)
     (void)a;
     if (g80_safety_on_pointer(&st->safety, kind, x, y))
         return;
+    if (st->menu) {
+        if (g80_side_drag(&st->side, 0, H, kind, x, y)) g80_redraw(st->a);
+        return;
+    }
     rebuild_layout(st);
     if (kind == G80_PTR_UP)
         st->pressed = -1;
@@ -1222,12 +1238,19 @@ static void on_tap(g80_app *a, int x, int y, void *ud)
         return;
     if (st->debounce_ms > 0 && st->last_tap_ms > 0 && now - st->last_tap_ms < st->debounce_ms)
         return;
+    if (st->menu) {
+        i = g80_side_hit(&st->side, 0, H, x, y);
+        st->last_tap_ms = now;
+        if (i >= 0) menu_pick(st, i);
+        else if (i == G80_SIDE_BESIDE) menu_set(st, 0);
+        return;
+    }
     rebuild_layout(st);
     i = hit_btn(st, x, y);
     if (i >= 0) {
         ui_btn b = st->btns[i];
         st->last_tap_ms = now;
-        st->focus = i;
+        if (b.act != ACT_MENU) st->focus = i;       /* the dial goes on where it was when the menu closes */
         activate_btn(st, &b);
     }
 }
